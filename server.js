@@ -974,8 +974,8 @@ async function readConfiguredSheet_(cfg,cacheKey){
   const rows=[];
   body.forEach((r,idx)=>{
     const obj={_row:headerRow+1+idx},search=[];let meaningful=false;
-    // Physical column Z controls asset data-quality eligibility only.
-    if(cacheKey==='assets')obj._assetQualityRequirement=clean_(r[25]);
+    // Physical column J controls asset data-quality eligibility only.
+    if(cacheKey==='assets')obj._assetQualityRequirement=clean_(r[9]);
     cfg.fields.forEach(f=>{const absolute=map[f[0]];let v=absolute>=0?clean_(r[absolute]):'';if(f[0]==='workOrder')v=cleanWorkOrder_(v);obj[f[0]]=v;if(v){meaningful=true;search.push(v)}});
     // Preserve a compact signature of the COMPLETE physical sheet row for duplicate auditing.
     // This includes columns that are not mapped to dashboard fields (e.g. email send timestamp).
@@ -1389,7 +1389,7 @@ async function getDataQualityPage_(){
       projects:pick(projects,['workOrder','contractor','engineer','assignedDate','permitStart','permitEnd','stage','stageStatus','excavationTarget','extensionTarget','advice','adviceAge']),
       connections:pick(connections,['workOrder','contractor','engineer','assignedDate','permitStart','permitEnd','stage','stageStatus','detail','advice','adviceAge']),
       permits:pick(permits,['workOrder','contractor','assignedDate','permitStart','permitEnd','permitStatus','actionTaken','evaluation']),
-      // Exclude the whole row from all data-quality checks and denominators when Z = لا يحتاج.
+      // Exclude the whole row from all data-quality checks and denominators when J = لا يحتاج.
       assets:pick(assets.filter(r=>clean_(r._assetQualityRequirement)!=='لا يحتاج'),['workOrder','contractor','location','ageDays','orderFollowStatus','installDate','equipmentNo','testType','executingEntity','engineer','plantingReview','plantingStatus','assetForm','fieldReceipt','procedure207','notes','resolved','systemReceipt']),
       emergency:pick(emergency,['noticeNo','station','assignedDate','startDate','endDate','description','classification','type','administration','circuit','section','emergencyType','location','consultant','engineer','contractor','status','archive']),
       // Keep every configured column for these three sheets so duplicate auditing can
