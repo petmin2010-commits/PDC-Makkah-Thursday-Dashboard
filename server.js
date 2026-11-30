@@ -1390,7 +1390,7 @@ async function getDataQualityPage_(){
       connections:pick(connections,['workOrder','contractor','engineer','assignedDate','permitStart','permitEnd','stage','stageStatus','detail','advice','adviceAge']),
       permits:pick(permits,['workOrder','contractor','assignedDate','permitStart','permitEnd','permitStatus','actionTaken','evaluation']),
       // Exclude the whole row from all data-quality checks and denominators when J = لا يحتاج.
-      assets:pick(assets.filter(r=>clean_(r._assetQualityRequirement)!=='لا يحتاج'),['workOrder','contractor','location','ageDays','orderFollowStatus','installDate','equipmentNo','testType','executingEntity','engineer','plantingReview','plantingStatus','assetForm','fieldReceipt','procedure207','notes','resolved','systemReceipt']),
+      assets:pick(assets.filter(r=>clean_(r._assetQualityRequirement)!=='لا يحتاج'),['_assetQualityRequirement','workOrder','contractor','location','ageDays','orderFollowStatus','installDate','equipmentNo','testType','executingEntity','engineer','plantingReview','plantingStatus','assetForm','fieldReceipt','procedure207','notes','resolved','systemReceipt']),
       emergency:pick(emergency,['noticeNo','station','assignedDate','startDate','endDate','description','classification','type','administration','circuit','section','emergencyType','location','consultant','engineer','contractor','status','archive']),
       // Keep every configured column for these three sheets so duplicate auditing can
       // compare the complete row (only the physical sheet row number is ignored).
