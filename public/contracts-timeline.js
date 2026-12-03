@@ -37,7 +37,7 @@ function render(){
   out+='<span class="ct-end" style="left:'+x(r.end)+'%" title="انتهاء '+fmt(r.end)+'"></span>';
   return out;
  };
- root().innerHTML='<div class="ct-head"><div><h2>'+title+'</h2><p>'+esc(data.project)+' • '+fmt(data.start)+' — '+fmt(data.end)+' • 3 سنوات</p></div><button id="ct-refresh">↻ تحديث البيانات</button></div>'+
+ root().innerHTML='<div class="ct-head"><div><h2>'+title+'</h2><p>'+esc(data.project)+' • '+fmt(data.start)+' — '+fmt(data.end)+' • 3 سنوات</p></div><div class="ct-export-actions"><button id="ct-export-pdf" type="button">⤓ تصدير تقرير PDF</button><button id="ct-export-preview" type="button">معاينة / طباعة</button><button id="ct-refresh" type="button">↻ تحديث البيانات</button><span id="ct-export-message" class="ct-export-message" role="status" aria-live="polite"></span></div></div>'+
  '<div class="ct-kpis">'+cards.map(([a,b])=>'<div class="ct-kpi"><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>'+
  '<div class="ct-filters"><label>المهندس / الوظيفة<input id="ct-query" placeholder="بحث..." value="'+esc(query)+'"></label><label>حالة العقد<select id="ct-status">'+selectOptions(Object.keys(labels),status,'جميع الحالات').replace(/<option value="([^"]+)"([^>]*)>[^<]+<\/option>/g,(m,k,a)=>k in labels?'<option value="'+k+'"'+a+'>'+labels[k]+'</option>':m)+'</select></label><label>الوظيفة<select id="ct-role">'+selectOptions([...new Set(all.map(r=>r.role).filter(Boolean))],role,'جميع الوظائف')+'</select></label><label>التواجد<select id="ct-presence">'+selectOptions([...new Set(all.map(r=>r.presence).filter(Boolean))],presence,'جميع الحالات')+'</select></label><label>المقياس<select id="ct-zoom"><option value="month" '+(zoom==='month'?'selected':'')+'>شهري</option><option value="quarter" '+(zoom==='quarter'?'selected':'')+'>ربع سنوي</option><option value="year" '+(zoom==='year'?'selected':'')+'>سنوي</option></select></label></div>'+
  '<div class="ct-legend"><span><i class="ct-project"></i>عقد المشروع</span><span><i class="ct-active"></i>عقد مؤكد</span><span><i class="ct-unknown"></i>بداية غير مؤكدة (امتداد توضيحي)</span><span><i class="ct-notice"></i>فترة الإشعار</span><span><i class="ct-overrun"></i>يتجاوز المشروع</span><span>│ اليوم '+fmt(data.today)+'</span></div>'+
@@ -47,6 +47,17 @@ function render(){
  rows.map((r,i)=>'<button class="ct-row ct-staff" type="button" data-row="'+i+'"><div class="ct-person"><b>'+esc(r.name)+'</b><small>'+esc(r.role)+' · '+esc(r.presence)+'</small></div><div class="ct-track">'+track(r)+'</div><div class="ct-meta"><b>'+fmt(r.end)+'</b><small class="ct-status-'+r.status+'">'+esc(labels[r.status])+'</small><small>'+esc(compare(r))+'</small></div></button>').join('')+
  (rows.length?'':'<p class="ct-message">لا توجد نتائج مطابقة للفلاتر.</p>')+'</div></div><div id="ct-detail" class="ct-detail" hidden></div>';
  el('ct-refresh').onclick=load;
+ const reportData={...data,rows:[...all]},reportRows=rows.map(r=>({...r})),reportFilters={query,status,role,presence};
+ const reportButton=el('ct-export-pdf'),reportMessage=el('ct-export-message');
+ reportButton.onclick=async()=>{
+  reportButton.disabled=true;reportMessage.textContent='جاري تجهيز التقرير...';
+  try{
+   await window.VDContractsReport.pdf(reportData,reportRows,reportFilters,(i,n)=>{reportMessage.textContent='جاري تجهيز الصفحة '+i+' / '+n;});
+   reportMessage.textContent='تم تجهيز ملف PDF وإرساله للتنزيل';
+  }catch(e){reportMessage.textContent='تعذر تصدير PDF: '+(e.message||e)+' — استخدم معاينة / طباعة.';}
+  finally{reportButton.disabled=false;}
+ };
+ el('ct-export-preview').onclick=()=>{try{window.VDContractsReport.preview(reportData,reportRows,reportFilters);}catch(e){reportMessage.textContent=e.message||String(e);}};
  el('ct-query').oninput=e=>{query=e.target.value;const pos=e.target.selectionStart;render();el('ct-query').focus();el('ct-query').setSelectionRange(pos,pos);};
  for(const [id,set] of [['ct-status',v=>status=v],['ct-role',v=>role=v],['ct-presence',v=>presence=v],['ct-zoom',v=>zoom=v]])el(id).onchange=e=>{set(e.target.value);render();};
  root().querySelectorAll('[data-row]').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.row],d=el('ct-detail');d.hidden=false;d.innerHTML='<div class="ct-head"><h3>'+esc(r.name)+'</h3><button id="ct-close">إغلاق</button></div><div class="ct-kpis">'+[['بداية العقد',fmt(r.start)],['نهاية العقد',fmt(r.end)],['مدة الإشعار',r.noticeDays===null?'غير متوفر':r.noticeDays+' يوم'],['بداية الإشعار',fmt(r.noticeStart)],['التنبيه قبل شهر',fmt(r.alert)],['المتبقي',r.remaining===null?'—':r.remaining<0?'منتهي منذ '+(-r.remaining)+' يوم':r.remaining+' يوم'],['مقارنة المشروع',compare(r)],['الحالة',labels[r.status]]].map(([a,b])=>'<div class="ct-kpi"><small>'+esc(a)+'</small><b>'+esc(b)+'</b></div>').join('')+'</div>';el('ct-close').onclick=()=>d.hidden=true;d.scrollIntoView({block:'nearest'});});
