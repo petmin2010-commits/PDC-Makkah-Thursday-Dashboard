@@ -2658,7 +2658,7 @@ app.get('/api/safety/contractor-evaluation',requireAuth_,async(req,res)=>{
   }
 });
 
-require('./contracts-timeline-server')({app,requireAuth_,valuesGetFrom_,HR_SPREADSHEET_ID,qSheet,city:'مكة',isAdmin:userAdminSystem_.isAdmin});
+require('./contracts-timeline-server')({app,requireAuth_,valuesGetFrom_,HR_SPREADSHEET_ID,qSheet,city:'مكة',isAdmin:userAdminSystem_.isAdmin,readDashboardUsers_});
 
 app.get('/api/hr/staff',requireAuth_,async(req,res)=>{
   try{

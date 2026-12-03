@@ -42,11 +42,12 @@ function allowed(u,isAdmin){
  if(!u)return false;if(isAdmin(u))return true;
  return (Array.isArray(u.permissions)?u.permissions:[]).some(p=>['*','all','الكل','جميع الصفحات','كامل الصلاحيات','الموارد البشرية للكادر'].map(norm).includes(norm(p)));
 }
-module.exports=function({app,requireAuth_,valuesGetFrom_,HR_SPREADSHEET_ID,qSheet,city,isAdmin}){
+module.exports=function({app,requireAuth_,valuesGetFrom_,HR_SPREADSHEET_ID,qSheet,city,isAdmin,readDashboardUsers_}){
  app.get('/api/hr/contracts-timeline',requireAuth_,async(req,res)=>{
   res.set('Cache-Control','no-store');
-  if(!allowed(req.session.user,isAdmin))return res.status(403).json({ok:false,error:'لا توجد صلاحية الموارد البشرية للكادر'});
   try{
+   const user=(await readDashboardUsers_()).find(u=>clean(u.email).toLowerCase()===clean(req.session.user.email).toLowerCase());
+   if(!user||clean(user.active).toLowerCase()!=='active'||!allowed(user,isAdmin))return res.status(403).json({ok:false,error:'لا توجد صلاحية الموارد البشرية للكادر'});
    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>p.type!=='literal').reduce((a,p)=>(a[p.type]=p.value,a),{});
    const staff=await valuesGetFrom_(HR_SPREADSHEET_ID,qSheet('الكادر')+'!A1:ES');
    // HR sheet may contain outdated contracts; only accept verified matching end dates.
