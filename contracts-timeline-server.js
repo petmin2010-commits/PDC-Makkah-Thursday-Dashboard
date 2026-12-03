@@ -21,7 +21,7 @@ function build(staff,employees,city,today){
  const nc=headers.findIndex(v=>norm(v)===norm('فترة الاشعار باليوم'));
  if(ec<0||nc<0)throw Error('لم يتم العثور على أعمدة تاريخ نهاية العقد وفترة الإشعار');
  for(const r of staff.slice(2)){
-  if(norm(r[4])!==norm(project)||!clean(r[2]))continue;
+  if(norm(r[4])!==norm(project)||!clean(r[2])||norm(r[5])!==norm('متواجد'))continue;
   const end=date(r[ec]);const raw=clean(r[nc]).replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632));const n=/^\d+$/.test(raw)?Number(raw):null;
   const noticeDays=n!==null&&n<=365?n:null;
   const noticeStart=end&&noticeDays!==null?shift(end,-noticeDays):null;
