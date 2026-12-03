@@ -62,6 +62,7 @@
   <link rel="stylesheet" href="/user-admin.css?v=20261017-admin-no-global-bars-2">
   <link rel="stylesheet" href="/engineering-inspection-agent.css?v=20261021-1">
   <link rel="stylesheet" href="/naif-persona.css?v=20261111-arabic-live-1">
+<link rel="stylesheet" href="/contracts-timeline.css?v=20261203-1">
 </head>
 <body>
 <div id="boot" class="boot boot-soft"><div class="boot-card"><div class="spinner"></div><b>جاري جلب البيانات</b><span>ستظهر الواجهة فورًا بينما تكتمل البيانات</span></div></div>
@@ -99,6 +100,7 @@
       <button class="nav-item vd-naif-nav-item" id="vdNaifLauncher" type="button" aria-label="المهندس نايف">👷🏻‍♂️ <span>المهندس نايف</span></button>
       <button class="nav-item" data-page="dataQuality">◆ <span>جودة البيانات</span></button>
       <button class="nav-item" data-page="hrStaff">👥 <span>الموارد البشرية للكادر</span></button>
+      <button class="nav-item" data-page="contractsTimeline" hidden>▥ <span>التحليل الزمني للعقود</span></button>
       <button class="nav-item" data-page="employeeEvaluation">★ <span>تقييم مهندسي المواقع</span></button>
       <button class="nav-item" data-page="electricityEngineerEvaluation">◈ <span>تقييم مهندسي شركة الكهرباء</span></button>
       <button class="nav-item meeting-nav-item" data-page="wednesdayMeeting">▥ <span>اجتماع الـ PDC</span></button>
@@ -281,6 +283,7 @@
     <section id="reportArchivePage" class="page"></section>
     <section id="excelExportPage" class="page"><div id="excelExportRoot"></div></section>
     <section id="hrStaffPage" class="page"><div id="hrStaffRoot"></div></section>
+    <section id="contractsTimelinePage" class="page"><div id="contractsTimelineRoot"></div></section>
     <section id="employeeEvaluationPage" class="page"><div id="employeeEvaluationRoot"></div></section>
     <section id="contractorSafetyPage" class="page"><div id="contractorSafetyRoot"></div></section>
     <section id="electricityEngineerEvaluationPage" class="page"><div id="electricityEngineerEvaluationRoot"></div></section>
@@ -660,7 +663,7 @@
 <script src="/projects-report-engine.js?v=20261008-remaining-days-05"></script>
 <script src="/projects-report-defaults.js?v=20261008-remaining-days-05"></script>
 <script src="/workorder-360.js?v=20261017-fix-nav-anchor-1"></script>
-<script src="/access-control.js?v=20261018-safety-frame-restored-1"></script>
+<script src="/access-control.js?v=contracts-timeline-20261203-1"></script>
 <script src="/contractor-safety-weekly.js?v=20261015-2"></script>
 <script src="/safety-deck.js?v=20261017-layout-1"></script>
 <script src="/safety-export-ui.js?v=20261016-cloudpdf-1"></script>
@@ -702,5 +705,6 @@
   <script src="/naif-expert-ui.js?v=20261111-index-all-v3"></script>
   <script src="/naif-persona.js?v=20261111-stage-source-v1"></script>
   <script src="/naif-realtime.js?v=20261111-stage-source-v1"></script>
+<script src="/contracts-timeline.js?v=20261203-1"></script>
 </body>
 </html>

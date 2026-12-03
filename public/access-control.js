@@ -56,6 +56,7 @@ function labelOf(el){
 }
 
 function canLabel(label){
+  if(norm(label)===norm('التحليل الزمني للعقود'))return state.admin||canLabel('الموارد البشرية للكادر');
   // Explicit PDC 2 permissions from dp users. Older (non-v2) rows may inherit the existing PDC meeting.
   if(norm(label)===norm('اجتماع PDC 2')){
     if(state.admin||state.all)return true;
@@ -168,7 +169,7 @@ function wrapOpenPage(){
     master:'الرئيسية',projects:'المشاريع',connections:'التوصيلات',permits:'التصاريح',
     assets:'الأصول',closures:'الإغلاقات',tasks:'متابعة أعمال المواقع',emergency:'الطوارئ',
     safety:'مخالفات السلامة',engineeringInspection:'وكيل الفحص الهندسي الذكي',qualityCorrective:'تقرير الجودة والإجراءات التصحيحية',safetyCorrective:'تقرير السلامة والإجراءات التصحيحية',temporaryGenerators:'تقرير المؤقتات والمولدات',contractorSafety:'تقييم السلامة للمقاولين',executionViolations:'مخالفات التنفيذ',
-    minutes:'محاضر مخالفة إثبات الحالة',dataQuality:'جودة البيانات',hrStaff:'الموارد البشرية للكادر',
+    minutes:'محاضر مخالفة إثبات الحالة',dataQuality:'جودة البيانات',hrStaff:'الموارد البشرية للكادر',contractsTimeline:'التحليل الزمني للعقود',
     employeeEvaluation:'تقييم مهندسي المواقع',electricityEngineerEvaluation:'تقييم مهندسي شركة الكهرباء',
     wednesdayMeeting:'اجتماع الـ PDC',pdcMeeting2:'اجتماع PDC 2',smartThursday:'تقرير الخميس الذكي',
     reportsCenter:'مركز التقارير العام',importantLinks:'الروابط المهمة',excelExport:'مركز تقارير الاكسيل',projectsReportEngine:'Projects Report Engine'
